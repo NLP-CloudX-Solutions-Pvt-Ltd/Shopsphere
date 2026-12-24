@@ -1,10 +1,10 @@
 "use client";
-import { useMemo, useState } from "react";
+import { Suspense, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import ProductCard from "../../components/ProductCard";
 import { products, categories } from "../../data/products";
 
-export default function ProductsPage() {
+function ProductsContent() {
   const params = useSearchParams();
   const [category, setCategory] = useState(params.get("category") || "All");
   const [sort, setSort] = useState("featured");
@@ -22,4 +22,12 @@ export default function ProductsPage() {
     <div className="results-line">{filtered.length} products <span>Showing our considered collection</span></div>
     {filtered.length ? <div className="product-grid">{filtered.map(p=><ProductCard key={p.id} product={p}/>)}</div> : <div className="empty-state"><h2>No finds just yet.</h2><p>Try another search or category.</p><button className="btn btn-dark" onClick={()=>{setCategory("All");setSearch("");setMaxPrice("all");}}>Clear filters</button></div>}
   </div>;
+}
+
+export default function ProductsPage() {
+  return (
+    <Suspense fallback={<div className="container page-shell"><div className="results-line">Loading products...</div></div>}>
+      <ProductsContent />
+    </Suspense>
+  );
 }
