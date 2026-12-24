@@ -1,0 +1,10 @@
+"use client";
+import Link from "next/link";
+import { Minus, Plus, Trash2, ArrowRight } from "lucide-react";
+import { useShop } from "../../context/ShopContext";
+
+export default function CartPage() {
+  const { cart, subtotal, updateQuantity, removeFromCart } = useShop();
+  const shipping = subtotal === 0 || subtotal >= 2999 ? 0 : 99;
+  return <div className="container page-shell"><div className="eyebrow">YOUR SELECTION</div><h1 className="page-title">Your shopping bag.</h1>{!cart.length ? <div className="empty-state"><h2>Your bag is taking a little break.</h2><p>Let's find something lovely to put in it.</p><Link href="/products" className="btn btn-dark">Explore the shop <ArrowRight size={16}/></Link></div> : <div className="cart-layout"><div className="cart-items">{cart.map(item=><div className="cart-item" key={item.id}><img src={item.image} alt={item.name}/><div className="cart-item-info"><small>{item.category}</small><Link href={`/product/${item.id}`}><b>{item.name}</b></Link><strong>₹{item.price.toLocaleString("en-IN")}</strong><div className="quantity-control"><button onClick={()=>updateQuantity(item.id,item.quantity-1)}><Minus size={14}/></button><b>{item.quantity}</b><button onClick={()=>updateQuantity(item.id,item.quantity+1)}><Plus size={14}/></button></div></div><button className="remove-btn" onClick={()=>removeFromCart(item.id)} aria-label="Remove item"><Trash2 size={18}/></button></div>)}</div><aside className="summary-card"><h3>Order summary</h3><div><span>Subtotal</span><b>₹{subtotal.toLocaleString("en-IN")}</b></div><div><span>Delivery</span><b>{shipping===0?"Free":`₹${shipping}`}</b></div><div className="summary-total"><span>Total</span><strong>₹{(subtotal+shipping).toLocaleString("en-IN")}</strong></div><p>{subtotal>=2999?"You've unlocked complimentary delivery.":"Add ₹"+(2999-subtotal).toLocaleString("en-IN")+" more for free delivery."}</p><Link href="/checkout" className="btn btn-dark full-btn">Continue to checkout <ArrowRight size={16}/></Link><Link href="/products" className="continue-link">Continue shopping</Link></aside></div>}</div>;
+}

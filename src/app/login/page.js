@@ -1,0 +1,3 @@
+ "use client";
+import Link from "next/link";
+export default function LoginPage(){return <div className="container auth-page"><form className="auth-card" onSubmit={e=>{e.preventDefault();alert("Demo only: authentication is not connected.");}}><div className="eyebrow">WELCOME BACK</div><h1>Good to see you.</h1><p>Sign in to your ShopSphere account.</p><label>Email address<input type="email" required placeholder="you@example.com"/></label><label>Password<input type="password" required placeholder="Enter password"/></label><button className="btn btn-dark full-btn">Sign in</button><small>New to ShopSphere? <Link href="/register">Create an account</Link></small><div className="demo-note">Frontend demo: no account is created or authenticated.</div></form></div>}

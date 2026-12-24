@@ -1,0 +1,15 @@
+"use client";
+import Link from "next/link";
+import { useState } from "react";
+import { useShop } from "../../context/ShopContext";
+export default function CheckoutPage() {
+ const { cart, subtotal } = useShop();
+ const [placed,setPlaced] = useState(false);
+ const [form,setForm] = useState({name:"",email:"",phone:"",address:"",city:"",pincode:""});
+ const shipping = subtotal===0 || subtotal>=2999 ? 0 : 99;
+ function change(e){setForm({...form,[e.target.name]:e.target.value});}
+ function submit(e){e.preventDefault();setPlaced(true);}
+ if(placed) return <div className="container empty-state success-state"><div className="success-mark">✓</div><div className="eyebrow">DEMO ORDER COMPLETE</div><h1>Thank you, {form.name.split(" ")[0]}.</h1><p>Your sample order has been confirmed in this frontend demo. No payment or real order was created.</p><Link href="/products" className="btn btn-dark">Continue exploring</Link></div>;
+ if(!cart.length) return <div className="container empty-state"><h2>Your bag is empty.</h2><Link href="/products" className="btn btn-dark">Shop now</Link></div>;
+ return <div className="container page-shell"><div className="eyebrow">ALMOST YOURS</div><h1 className="page-title">A few final details.</h1><div className="checkout-layout"><form className="checkout-form" onSubmit={submit}><h2>Delivery details</h2><div className="form-grid"><label>Full name<input name="name" value={form.name} onChange={change} required placeholder="Your name"/></label><label>Email address<input type="email" name="email" value={form.email} onChange={change} required placeholder="you@example.com"/></label><label>Phone number<input name="phone" value={form.phone} onChange={change} required pattern="[0-9]{10}" placeholder="10-digit mobile number"/></label><label>PIN code<input name="pincode" value={form.pincode} onChange={change} required pattern="[0-9]{6}" placeholder="6-digit PIN code"/></label><label className="wide-label">Address<textarea name="address" value={form.address} onChange={change} required placeholder="House number, street, area"/></label><label className="wide-label">City<input name="city" value={form.city} onChange={change} required placeholder="City"/></label></div><div className="demo-note">Demo checkout only — no real payment is collected.</div><button className="btn btn-dark full-btn">Place demo order</button></form><aside className="summary-card"><h3>Your order</h3>{cart.map(item=><div key={item.id}><span>{item.name} × {item.quantity}</span><b>₹{(item.price*item.quantity).toLocaleString("en-IN")}</b></div>)}<div><span>Delivery</span><b>{shipping?"₹99":"Free"}</b></div><div className="summary-total"><span>Total</span><strong>₹{(subtotal+shipping).toLocaleString("en-IN")}</strong></div><p>Payment integration is not included in this frontend-only project.</p></aside></div></div>;
+}
